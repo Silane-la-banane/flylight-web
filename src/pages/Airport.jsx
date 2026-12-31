@@ -16,7 +16,7 @@ const TABS = [
 function AirportFlightCard({ flight, activeTab, onAction, busy }) {
   const roleText = flight.role_aeroport === 'depart' ? 'Vous validez le départ' : 'Vous validez l’arrivée';
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <article className="rounded-xl border border-slate-200 bg-surface p-5 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -176,14 +176,14 @@ export function AirportWorkspace() {
       {error && <Alert className="mb-4">{error}</Alert>}
       <Panel title="Vols" description="Actualisation automatique toutes les 45 secondes lorsque cette page est visible." actions={<button type="button" className={secondaryButton} onClick={refresh}>Actualiser</button>}>
         <div className="-mx-1 mb-5 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Filtrer par statut de vol">
-          {TABS.map(([value, label]) => <button key={value} type="button" aria-pressed={tab === value} onClick={() => setTab(value)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold ${tab === value ? 'bg-brand text-white' : 'bg-slate-100 text-ink hover:bg-slate-200'}`}>{label}</button>)}
+          {TABS.map(([value, label]) => <button key={value} type="button" aria-pressed={tab === value} onClick={() => setTab(value)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold ${tab === value ? 'bg-brand text-canvas' : 'bg-slate-100 text-ink hover:bg-slate-200'}`}>{label}</button>)}
         </div>
         {loading ? <Loading label="Chargement des vols…" /> : rows.length === 0 ? <EmptyState>Aucun vol dans cette catégorie pour le moment.</EmptyState> : (
           <div className="grid gap-4 xl:grid-cols-2">
             {rows.map((flight) => <AirportFlightCard key={flight.id_billet_reference} flight={flight} activeTab={tab} onAction={act} busy={busyId === flight.id_billet_reference} />)}
           </div>
         )}
-        {hasMore && <button type="button" className="mt-5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink disabled:opacity-55" disabled={loadingMore} onClick={loadMore}>{loadingMore ? 'Chargement…' : 'Charger plus de vols'}</button>}
+        {hasMore && <button type="button" className="mt-5 min-h-11 rounded-lg border border-slate-200 bg-surface px-4 py-2.5 text-sm font-semibold text-ink disabled:opacity-55" disabled={loadingMore} onClick={loadMore}>{loadingMore ? 'Chargement…' : 'Charger plus de vols'}</button>}
       </Panel>
     </div>
   );

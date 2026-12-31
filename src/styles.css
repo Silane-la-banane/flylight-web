@@ -4,10 +4,24 @@
 
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #14213d;
-  background: #f5f7fb;
+  color: rgb(var(--color-text));
+  background: rgb(var(--color-bg));
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  --color-bg: 28 31 36;
+  --color-surface: 44 47 56;
+  --color-surface-raised: 52 56 65;
+  --color-line: 69 73 82;
+  --color-text: 240 241 243;
+  --color-text-muted: 176 180 188;
+  --color-brand: 255 150 125;
+  --color-brand-hover: 229 125 102;
+  --color-brand-soft: 255 209 173;
+  --color-success: 161 209 162;
+  --color-info: 190 229 226;
+  --color-warning: 248 209 128;
+  --color-danger: 255 133 133;
 }
 
 * {
@@ -18,6 +32,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  line-height: 1.5;
 }
 
 button,
@@ -32,6 +47,17 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(18, 107, 112, 0.4);
+  outline: 3px solid rgb(var(--color-brand));
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

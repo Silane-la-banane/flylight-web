@@ -60,7 +60,7 @@ function FlightCard({ flight, onCancel, busy, onOpenTickets }) {
   if (flight.billets_attente_depart > 0) waiting.push(`aéroport de départ (${flight.iata_depart})`);
   if (flight.billets_attente_arrivee > 0) waiting.push(`aéroport d’arrivée (${flight.iata_arrivee})`);
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <article className="rounded-xl border border-slate-200 bg-surface p-5 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">Vol {flight.iata_depart} → {flight.iata_arrivee}</p>
@@ -201,7 +201,7 @@ export function CompanyDashboard() {
       <Panel title="Vos vols" description="Les compteurs et statuts sont fournis par l’API et mis à jour automatiquement." actions={<button className={secondaryButton} type="button" onClick={refresh}>Actualiser</button>}>
         <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filtrer les vols">
           {[['a_venir', 'À venir'], ['passes', 'Passés']].map(([value, label]) => (
-            <button type="button" key={value} onClick={() => setPeriod(value)} aria-pressed={period === value} className={`rounded-full px-4 py-2 text-sm font-semibold ${period === value ? 'bg-brand text-white' : 'bg-slate-100 text-ink hover:bg-slate-200'}`}>{label}</button>
+            <button type="button" key={value} onClick={() => setPeriod(value)} aria-pressed={period === value} className={`rounded-full px-4 py-2 text-sm font-semibold ${period === value ? 'bg-brand text-canvas' : 'bg-slate-100 text-ink hover:bg-slate-200'}`}>{label}</button>
           ))}
         </div>
         {loading ? <Loading label="Chargement des vols…" /> : filtered.length === 0 ? <EmptyState>Aucun vol {period === 'passes' ? 'passé' : 'à venir'} pour le moment.</EmptyState> : (

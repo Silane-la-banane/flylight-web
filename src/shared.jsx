@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, getError } from './api.js';
 
-export const inputClass = 'mt-1 block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:bg-slate-100';
-export const primaryButton = 'inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark focus:outline-none focus:ring-4 focus:ring-brand/20 disabled:cursor-not-allowed disabled:opacity-55';
-export const secondaryButton = 'inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-brand/10 disabled:cursor-not-allowed disabled:opacity-55';
-export const dangerButton = 'inline-flex min-h-11 items-center justify-center rounded-xl bg-rose-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-800 focus:outline-none focus:ring-4 focus:ring-rose-200 disabled:cursor-not-allowed disabled:opacity-55';
+export const inputClass = 'mt-1 block w-full rounded-lg border border-slate-200 bg-surface px-3.5 py-3 text-sm text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:bg-slate-100';
+export const primaryButton = 'inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-canvas shadow-sm transition hover:bg-brand-dark focus:outline-none focus:ring-4 focus:ring-brand/20 disabled:cursor-not-allowed disabled:opacity-55';
+export const secondaryButton = 'inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-brand/10 disabled:cursor-not-allowed disabled:opacity-55';
+export const dangerButton = 'inline-flex min-h-11 items-center justify-center rounded-lg bg-danger px-4 py-2.5 text-sm font-semibold text-canvas transition hover:bg-danger/80 focus:outline-none focus:ring-4 focus:ring-danger/20 disabled:cursor-not-allowed disabled:opacity-55';
 
 export function Field({ label, id, hint, error, className = '', children, ...props }) {
   return (
@@ -21,16 +21,16 @@ export function Field({ label, id, hint, error, className = '', children, ...pro
 export function Alert({ kind = 'error', children, className = '' }) {
   if (!children) return null;
   const classes = kind === 'success'
-    ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+    ? 'border-success/45 bg-success/10 text-success'
     : kind === 'info'
-      ? 'border-sky-200 bg-sky-50 text-sky-900'
-      : 'border-rose-200 bg-rose-50 text-rose-900';
+      ? 'border-info/45 bg-info/10 text-info'
+      : 'border-danger/45 bg-danger/10 text-danger';
   return <div className={`rounded-xl border px-4 py-3 text-sm leading-6 ${classes} ${className}`} role={kind === 'error' ? 'alert' : 'status'} aria-live="polite">{children}</div>;
 }
 
 export function Panel({ title, description, actions, children, className = '' }) {
   return (
-    <section className={`rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card sm:p-6 ${className}`}>
+    <section className={`rounded-xl border border-slate-200/80 bg-surface p-5 shadow-card sm:p-6 ${className}`}>
       {(title || actions) && (
         <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -50,7 +50,7 @@ export function PageTitle({ eyebrow, title, description, actions }) {
     <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div>
         {eyebrow && <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">{eyebrow}</p>}
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">{title}</h1>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink">{title}</h1>
         {description && <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{description}</p>}
       </div>
       {actions}
@@ -113,10 +113,10 @@ export function statusLabel(status, valid, sold) {
 export function StatusBadge({ children }) {
   const text = String(children || '');
   const color = /en vente|validé|vendu/i.test(text)
-    ? 'bg-emerald-50 text-emerald-800 ring-emerald-600/15'
+    ? 'bg-success/10 text-success ring-success/20'
     : /refusé|annulé|remboursé/i.test(text)
-      ? 'bg-rose-50 text-rose-800 ring-rose-600/15'
-      : 'bg-amber-50 text-amber-900 ring-amber-600/15';
+      ? 'bg-danger/10 text-danger ring-danger/20'
+      : 'bg-warning/10 text-warning ring-warning/20';
   return <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${color}`}>{text}</span>;
 }
 
@@ -190,7 +190,7 @@ export function AirportPicker({ id, label, value, onChange, publicSearch = false
       {loading && <p className="mt-1 text-xs text-muted" role="status">Recherche…</p>}
       {error && <p className="mt-1 text-xs text-rose-700" role="alert">{error}</p>}
       {results.length > 0 && (
-        <ul id={`${id}-results`} role="listbox" className="absolute z-20 mt-1 max-h-56 w-full overflow-auto rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
+        <ul id={`${id}-results`} role="listbox" className="absolute z-20 mt-1 max-h-56 w-full overflow-auto rounded-xl border border-slate-200 bg-surface p-1 shadow-xl">
           {results.map((airport) => (
             <li key={airport.iata} role="option" aria-selected="false">
               <button type="button" className="w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-slate-50" onClick={() => choose(airport)}>

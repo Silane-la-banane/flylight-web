@@ -27,11 +27,10 @@ function SiteLayout() {
   const employeeHome = role === 'compagnie' ? '/compagnie' : '/aeroport';
   return (
     <div className="flex min-h-screen flex-col bg-canvas">
-      <header className="border-b border-slate-200 bg-white">
+      <header className="border-b border-slate-200 bg-surface">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-          <Link to={role ? employeeHome : '/connexion'} className="flex items-center gap-3" aria-label="FlyLights, accueil">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-lg font-black text-white">F</span>
-            <span><span className="block text-lg font-extrabold tracking-tight text-ink">FlyLights</span><span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Espace employés</span></span>
+          <Link to={role ? employeeHome : '/connexion'} className="flex min-h-11 items-center gap-3" aria-label="FlyLights, accueil">
+            <span><span className="block text-lg font-bold tracking-tight text-ink">FlyLights</span><span className="block text-xs font-semibold tracking-wide text-muted">Espace employés</span></span>
           </Link>
           {status === 'authenticated' ? (
             <div className="flex flex-wrap items-center gap-2 sm:gap-4">
@@ -75,7 +74,7 @@ function SiteLayout() {
         </Routes>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white">
+      <footer className="border-t border-slate-200 bg-surface">
         <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-4 py-5 text-xs text-muted sm:px-6 lg:px-8">
           <span>© FlyLights · Espace réservé aux employés</span>
           <nav className="flex flex-wrap gap-x-4 gap-y-2" aria-label="Informations et assistance">
@@ -91,7 +90,7 @@ function SiteLayout() {
 }
 
 function NavLink({ to, active, children }) {
-  return <Link to={to} aria-current={active ? 'page' : undefined} className={`rounded-lg px-3 py-2 font-semibold transition ${active ? 'bg-brand/10 text-brand' : 'text-slate-600 hover:bg-slate-100 hover:text-ink'}`}>{children}</Link>;
+  return <Link to={to} aria-current={active ? 'page' : undefined} className={`inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold transition ${active ? 'bg-brand/10 text-brand' : 'text-slate-600 hover:bg-slate-100 hover:text-ink'}`}>{children}</Link>;
 }
 
 function RequireEmployee({ children }) {

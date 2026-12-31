@@ -1,6 +1,12 @@
 # FlyLights — espace employés
 
-Application statique React destinée aux employés de compagnie aérienne et d'aéroport. Elle communique directement avec l'API REST; aucune donnée n'est lue ou écrite directement dans la base.
+## Objectif
+
+FlyLights est l'application web réservée aux employés des compagnies aériennes et des aéroports. Elle centralise le contrôle des vols et des billets afin que les compagnies puissent préparer leurs offres et que les aéroports puissent les valider avant mise en vente.
+
+Les employés de compagnie peuvent consulter leurs vols, créer des lots de billets, choisir un prix, une classe, un avion et des sièges, suivre les ventes et annuler un vol avec gestion des remboursements. Les employés d'aéroport peuvent examiner uniquement les vols liés à leur aéroport, valider ou refuser les billets au départ et à l'arrivée, puis suivre les vols annulés, refusés ou déjà en vente. Un billet n'est mis en vente qu'après validation des deux aéroports concernés.
+
+L'application comprend également l'inscription sur demande, la connexion, la réinitialisation du mot de passe et la gestion du profil employé. Il s'agit d'une interface React statique qui communique avec l'API REST FlyLights; elle ne lit ni n'écrit directement dans la base de données.
 
 ## Développement
 
