@@ -182,7 +182,6 @@ export function AirportPicker({ id, label, value, onChange, publicSearch = false
         }}
         autoComplete="off"
         aria-autocomplete="list"
-        aria-expanded={results.length > 0}
         aria-controls={`${id}-results`}
         placeholder="Rechercher une ville, un aéroport ou un code IATA"
       />

@@ -215,7 +215,7 @@ export function CompanyDashboard() {
   );
 }
 
-function dateToUtc(value) {
+export function dateToUtc(value) {
   if (!value) return '';
   return new Date(`${value}:00Z`).toISOString();
 }

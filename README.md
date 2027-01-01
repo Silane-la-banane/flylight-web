@@ -29,3 +29,28 @@ npm run preview
 Déployer le contenu de `dist/` sur `https://flylights.space`. Le fichier `public/.htaccess` est copié dans `dist/` : il configure la réécriture SPA, la redirection HTTPS et les en-têtes de sécurité pour un hébergement Apache compatible. Vérifier que l'hébergeur applique bien ces règles et que les chemins `/connexion` et `/reinitialiser-mot-de-passe` fonctionnent directement, paramètres de requête compris.
 
 Avant la mise en production, remplacer les pages provisoires d'informations légales et d'assistance avec les contenus fournis par le propriétaire. Aucun accès d'administration ni secret API ne doit être ajouté au site.
+
+## Tests et qualité
+
+```sh
+npm run lint
+npm test
+npm run test:coverage
+npm run build
+```
+
+La documentation complète est dans `docs/`. Pour les maquettes Playwright : démarrer Vite puis `node scripts/capture-pages.mjs`.
+
+## Docker
+
+```sh
+docker compose up --build
+```
+
+L’application est disponible sur `http://localhost:8080`. Pour connecter cette origine à l’API, le propriétaire doit ajouter temporairement `http://localhost:8080` à `CORS_ORIGINS`, puis retirer cette origine avant la production.
+
+Pour le profil de développement avec Vite :
+
+```sh
+docker compose --profile dev up dev
+```
