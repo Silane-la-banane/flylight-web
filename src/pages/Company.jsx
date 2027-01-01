@@ -220,6 +220,24 @@ export function dateToUtc(value) {
   return new Date(`${value}:00Z`).toISOString();
 }
 
+export function validateBatchQuantity(value) {
+  const quantity = Number(value);
+  return Number.isInteger(quantity) && quantity >= 1 && quantity <= 500;
+}
+
+export function validateBatchCarbon(value) {
+  if (value === '' || value === null || value === undefined) return true;
+  const carbon = Number(value);
+  return Number.isInteger(carbon) && carbon >= 0;
+}
+
+export function validateBatchSeats(seats) {
+  return seats.length >= 1
+    && seats.length <= 500
+    && seats.every((seat) => seat.length > 0 && seat.length <= 10)
+    && new Set(seats).size === seats.length;
+}
+
 export function CreateBatchPage() {
   const [departure, setDeparture] = useState(null);
   const [arrival, setArrival] = useState(null);
@@ -264,16 +282,16 @@ export function CreateBatchPage() {
     if (form.avion.trim()) body.avion = form.avion.trim();
     if (form.bilan_carbone !== '') {
       const carbon = Number(form.bilan_carbone);
-      if (!Number.isInteger(carbon) || carbon < 0) return setError('Le bilan carbone doit être un entier positif ou nul.');
+      if (!validateBatchCarbon(form.bilan_carbone)) return setError('Le bilan carbone doit être un entier positif ou nul.');
       body.bilan_carbone = carbon;
     }
     if (numbering === 'quantite') {
       const quantity = Number(form.quantite);
-      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 500) return setError('La quantité doit être un entier de 1 à 500.');
+      if (!validateBatchQuantity(form.quantite)) return setError('La quantité doit être un entier de 1 à 500.');
       body.quantite = quantity;
     } else {
       const seats = parseSeats();
-      if (!seats.length || seats.length > 500 || seats.some((seat) => seat.length > 10) || new Set(seats).size !== seats.length) {
+      if (!validateBatchSeats(seats)) {
         return setError('Saisissez de 1 à 500 numéros de siège uniques, de 1 à 10 caractères chacun.');
       }
       body.sieges = seats;

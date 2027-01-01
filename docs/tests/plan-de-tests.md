@@ -26,6 +26,9 @@ Vérifier les routes, la gestion de session, les règles métier employé, les a
 | AP01 | Auto | Confirmations et motif | 3 confirmations + motif ≤500 | src/pages/Airport.test.jsx |
 | PUB01 | Auto | Token URL et demandes | URL nettoyée + champs présents | src/pages/PublicPages.test.jsx |
 | SEC01 | Auto | Interdictions statiques/CSP | Aucun motif interdit | src/security.test.js |
+| LOT02 | Auto | Règles réelles quantité/carbone/sièges | Fonctions exportées retournent les résultats attendus | src/pages/Company.test.jsx |
+| AP02 | Auto | Carte aéroport | Boutons/actions par onglet | src/pages/Airport.test.jsx |
+| PROF01 | Auto | Profil employé | Informations et suppression affichées | src/pages/Profile.test.jsx |
 
 ## Cas manuels
 Demande de compte, connexion, création d’un lot, validation par les deux aéroports, annulation d’un vol, relance remboursement, réinitialisation mot de passe.

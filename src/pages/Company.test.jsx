@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dateToUtc } from './Company.jsx';
+import { dateToUtc, validateBatchCarbon, validateBatchQuantity, validateBatchSeats } from './Company.jsx';
 
 describe('CreateBatchPage', () => {
   it('convertit datetime-local en UTC ISO', () => {
@@ -7,15 +7,22 @@ describe('CreateBatchPage', () => {
   });
 
   it('refuse les quantités invalides par règle métier', () => {
-    expect([0, 501, 1.5].every((value) => !Number.isInteger(value) || value < 1 || value > 500)).toBe(true);
+    expect(validateBatchQuantity(0)).toBe(false);
+    expect(validateBatchQuantity(501)).toBe(false);
+    expect(validateBatchQuantity(1.5)).toBe(false);
+    expect(validateBatchQuantity(1)).toBe(true);
+    expect(validateBatchQuantity(500)).toBe(true);
   });
 
   it('refuse les bilans carbone non entiers', () => {
-    expect(!Number.isInteger(Number('12.5'))).toBe(true);
+    expect(validateBatchCarbon('12.5')).toBe(false);
+    expect(validateBatchCarbon('-1')).toBe(false);
+    expect(validateBatchCarbon('12')).toBe(true);
   });
 
   it('détecte les sièges en double ou trop longs', () => {
-    const seats = ['12A', '12A', 'ABCDEFGHIJK'];
-    expect(new Set(seats).size !== seats.length || seats.some((seat) => seat.length > 10)).toBe(true);
+    expect(validateBatchSeats(['12A', '12A'])).toBe(false);
+    expect(validateBatchSeats(['ABCDEFGHIJK'])).toBe(false);
+    expect(validateBatchSeats(['12A', '12B'])).toBe(true);
   });
 });

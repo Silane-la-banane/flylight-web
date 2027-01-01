@@ -13,7 +13,12 @@ const TABS = [
   ['annule', 'Annulés'],
 ];
 
-function AirportFlightCard({ flight, activeTab, onAction, busy }) {
+export function validateRefusalReason(motive) {
+  if (motive === null) return null;
+  return motive.length <= 500 ? '' : 'Le motif de refus ne peut pas dépasser 500 caractères.';
+}
+
+export function AirportFlightCard({ flight, activeTab, onAction, busy }) {
   const roleText = flight.role_aeroport === 'depart' ? 'Vous validez le départ' : 'Vous validez l’arrivée';
   return (
     <article className="rounded-xl border border-slate-200 bg-surface p-5 shadow-sm">
@@ -108,8 +113,9 @@ export function AirportWorkspace() {
       if (!window.confirm(`Refuser définitivement le vol ${flight.iata_depart} → ${flight.iata_arrivee} ? Un seul refus suffit à empêcher sa mise en vente. Un vol déjà en vente ne peut plus être refusé.`)) return;
       const motive = window.prompt('Motif de refus (facultatif, 500 caractères maximum) :');
       if (motive === null) return;
-      if (motive.length > 500) {
-        setError('Le motif de refus ne peut pas dépasser 500 caractères.');
+      const reasonError = validateRefusalReason(motive);
+      if (reasonError) {
+        setError(reasonError);
         return;
       }
       if (motive.trim()) body = { motif: motive.trim() };
