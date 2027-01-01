@@ -65,11 +65,11 @@ function SiteLayout() {
           <Route path="/confidentialite" element={<LegalPage title="Politique de confidentialité" />} />
           <Route path="/assistance" element={<LegalPage title="Assistance" />} />
           <Route path="/profil" element={<RequireEmployee><ProfilePage /></RequireEmployee>} />
-          <Route path="/compagnie" element={<RequireRole role="compagnie"><CompanyDashboard /></RequireRole>} />
-          <Route path="/compagnie/nouveau-lot" element={<RequireRole role="compagnie"><CreateBatchPage /></RequireRole>} />
-          <Route path="/compagnie/billets/:id" element={<RequireRole role="compagnie"><CompanyTicketDetailPage /></RequireRole>} />
-          <Route path="/compagnie/billets" element={<RequireRole role="compagnie"><CompanyTicketsPage /></RequireRole>} />
-          <Route path="/aeroport" element={<RequireRole role="aeroport"><AirportWorkspace /></RequireRole>} />
+          <Route path="/compagnie" element={<RequireRole requiredRole="compagnie"><CompanyDashboard /></RequireRole>} />
+          <Route path="/compagnie/nouveau-lot" element={<RequireRole requiredRole="compagnie"><CreateBatchPage /></RequireRole>} />
+          <Route path="/compagnie/billets/:id" element={<RequireRole requiredRole="compagnie"><CompanyTicketDetailPage /></RequireRole>} />
+          <Route path="/compagnie/billets" element={<RequireRole requiredRole="compagnie"><CompanyTicketsPage /></RequireRole>} />
+          <Route path="/aeroport" element={<RequireRole requiredRole="aeroport"><AirportWorkspace /></RequireRole>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
@@ -93,7 +93,7 @@ function NavLink({ to, active, children }) {
   return <Link to={to} aria-current={active ? 'page' : undefined} className={`inline-flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold transition ${active ? 'bg-brand/10 text-brand' : 'text-slate-600 hover:bg-slate-100 hover:text-ink'}`}>{children}</Link>;
 }
 
-function RequireEmployee({ children }) {
+export function RequireEmployee({ children }) {
   const { status, notice, retrySession } = useAuth();
   if (status === 'loading') return <Loading label="Vérification de la session…" />;
   if (status === 'unavailable') return <Unavailable retry={retrySession} />;
@@ -101,12 +101,12 @@ function RequireEmployee({ children }) {
   return children;
 }
 
-function RequireRole({ role, children }) {
+export function RequireRole({ requiredRole, children }) {
   const { status, role: currentRole, notice, retrySession } = useAuth();
   if (status === 'loading') return <Loading label="Vérification de la session…" />;
   if (status === 'unavailable') return <Unavailable retry={retrySession} />;
   if (status !== 'authenticated') return <Navigate to="/connexion" replace state={{ message: notice }} />;
-  if (currentRole !== role) return <Navigate to={currentRole === 'compagnie' ? '/compagnie' : '/aeroport'} replace />;
+  if (currentRole !== requiredRole) return <Navigate to={currentRole === 'compagnie' ? '/compagnie' : '/aeroport'} replace />;
   return children;
 }
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api, getError } from '../api.js';
 import { useAuth } from '../auth.jsx';
-import { Alert, AirportPicker, ExternalNote, Field, InlineLink, Panel, inputClass, primaryButton } from '../shared.jsx';
+import { Alert, AirportPicker, ExternalNote, Field, InlineLink, Panel, primaryButton } from '../shared.jsx';
 
 function PublicCard({ eyebrow, title, description, children }) {
   return (
