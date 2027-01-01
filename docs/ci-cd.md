@@ -14,4 +14,4 @@ flowchart LR
 
 Chaque rapport est lisible dans l’onglet Actions. Une erreur ESLint indique le fichier et la règle; les tests Vitest indiquent le test en échec; la couverture est publiée comme artefact; l’audit échoue à partir d’une vulnérabilité high en dépendances de production; Sonar est facultatif et ignoré sans `SONAR_TOKEN`.
 
-Exemple réel local du 2027-01-01 : 7 fichiers de tests et 21 tests passent, lint et build passent, couverture globale lignes 14,34 %, audit production 0 vulnérabilité.
+Exemple réel local du 2027-01-01 : 8 fichiers de tests et 24 tests passent, lint et build passent, couverture globale lignes 19,59 %, Company 3,67 %, Airport 9,89 %, Profile 21,62 %, audit production 0 vulnérabilité.
